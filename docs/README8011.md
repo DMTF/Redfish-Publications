@@ -24,6 +24,7 @@ The following files are part of the Redfish development effort:
 | Environmental              | 1.6.0   | TBD        | Added `ChassisIntrusionDetected` and `ChassisIntrusionReset` messages. |
 | Environmental              | 1.x.x   | TBD        | Errata release.  Clarified that `LeakDetectorDisconnected` applies when a leak detector is disconnected or uninstalled. |
 | Platform                   | 1.6.0   | TBD        | Added `PowerOnSequenceFailed`, `CriticalConditionShutdown`, and `BootError` messages. |
+| Power                      | 1.5.0   | TBD        | Added `OnBackupPower`, `PowerSourceRestored`, `PowerModuleFailed`, `PowerModuleWarning`, `PowerModuleRestored`, `PowerModuleRemoved`, `PowerModuleInserted`, `PowerModuleGroupCritical`, `PowerModuleGroupWarning`, `PowerModuleGroupNormal`, `ElectricalFunctionFailed`, `ElectricalFunctionWarning`, and `ElectricalFunctionRestored` messages. |
 | (various files)            | various | TBD        | Errata release.  Corrected `@odata.type` value. |
 | AccountSecurity            | 1.2.0   | 2026-08-07 | Added `InsufficientPrivilegeWithAddress` and `InvalidCredentialsWithAddress` messages.  Changed parameter definitions for `InsufficientPrivilege` and `InvalidCredentials` messages. |
 | Base                       | 1.24.0  | 2026-08-07 | Added `AliasValueReassigned`, `SoftwareRequired`, `PropertyNotApplicable`, `FailoverInProgress`, and `RedundancyDisabledWrongState` messages. |
