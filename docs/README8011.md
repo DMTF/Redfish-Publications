@@ -21,7 +21,7 @@ The following files are part of the Redfish development effort:
 | Registry file              | Version | Date       | Description         |
 | :-------                   | :---    | :---       | :------------------ |
 | Base                       | 1.25.0  | TBD        | Added `AliasValueConflict` message. |
-| Environmental              | 1.6.0   | TBD        | Added `LeakDetectedAtLocationWarning`, `LeakDetectedAtLocationCritical`, `ChassisIntrusionDetected`, and `ChassisIntrusionReset` messages. |
+| Environmental              | 1.6.0   | TBD        | Added `LeakDetectedAtLocationWarning`, `LeakDetectedAtLocationCritical`, `ChassisIntrusionDetected`, and `ChassisIntrusionReset` messages.  Deprecated `LeakDetectedWarning` and `LeakDetectedCritical`. |
 | Environmental              | 1.x.x   | TBD        | Errata release.  Clarified that `LeakDetectorDisconnected` applies when a leak detector is disconnected or uninstalled. Removed incorrect mapping of leak detection messages to general SensorEvent messages. |
 | Platform                   | 1.6.0   | TBD        | Added `PowerOnSequenceFailed`, `CriticalConditionShutdown`, and `BootError` messages. |
 | (various files)            | various | TBD        | Errata release.  Corrected `@odata.type` value. |
