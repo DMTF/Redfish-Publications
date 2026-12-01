@@ -2373,9 +2373,8 @@
             "ArgLongDescriptions": [
                 "This argument shall contain a string that identifies or describes the location or physical context of the leak detector."
             ],
-            "MapsToGeneralMessages": [
-                "SensorEvent.ReadingCritical"
-            ],
+            "Deprecated": "This message was deprecated in favor of `LeakDetectedAtLocationCritical`.",
+            "VersionDeprecated": "1.6.0",
             "Resolution": "Check the condition of the resource listed in OriginOfCondition."
         },
         "LeakDetectedWarning": {
@@ -2396,8 +2395,53 @@
             "ArgLongDescriptions": [
                 "This argument shall contain a string that identifies or describes the location or physical context of the leak detector."
             ],
-            "MapsToGeneralMessages": [
-                "SensorEvent.ReadingWarning"
+            "Deprecated": "This message was deprecated in favor of `LeakDetectedAtLocationWarning`.",
+            "VersionDeprecated": "1.6.0",
+            "Resolution": "Check the condition of the resource listed in OriginOfCondition."
+        },
+        "LeakDetectedAtLocationCritical": {
+            "Description": "Indicates that a leak detector is in a critical state.",
+            "LongDescription": "This message shall indicate that a leak detector is in a critical state.",
+            "Message": "Leak detector '%1' reports a critical level leak at '%2'.",
+            "Example": "Leak detector 'Rack 42 Rope' reports a critical level leak at 'Rack 42 rope 4.5m mark'.",
+            "MessageSeverity": "Critical",
+            "Severity": "Critical",
+            "VersionAdded": "1.6.0",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The name or identifier of the leak detector.",
+                "The location of the detected leak."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain a string that identifies or describes the leak detector.",
+                "This argument shall contain a string that identifies the location of the detected leak with as much detail as the detector provides.  For detectors that cannot report a distinct leak location, this argument shall contain the location of the detector."
+            ],
+            "Resolution": "Check the condition of the resource listed in OriginOfCondition."
+        },
+        "LeakDetectedAtLocationWarning": {
+            "Description": "Indicates that a leak detector is in a warning state and identifies the location of the leak.",
+            "LongDescription": "This message shall indicate that a leak detector is in a warning state.",
+            "Message": "Leak detector '%1' reports a warning level leak at '%2'.",
+            "Example": "Leak detector 'Row 5' reports a warning level leak at 'Row 5, Rack 2, Bottom'.",
+            "MessageSeverity": "Warning",
+            "Severity": "Warning",
+            "VersionAdded": "1.6.0",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The name or identifier of the leak detector.",
+                "The location of the detected leak."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain a string that identifies or describes the leak detector.",
+                "This argument shall contain a string that identifies the location of the detected leak with as much detail as the detector provides.  For detectors that cannot report a distinct leak location, this argument shall contain the location of the detector."
             ],
             "Resolution": "Check the condition of the resource listed in OriginOfCondition."
         },
@@ -2419,15 +2463,14 @@
             "ArgLongDescriptions": [
                 "This argument shall contain a string that identifies or describes the location or physical context of the leak detector."
             ],
-            "MapsToGeneralMessages": [
-                "SensorEvent.SensorReadingNormalRange"
-            ],
             "Resolution": "None.",
             "ClearingLogic": {
                 "ClearsIf": "SameOriginOfCondition",
                 "ClearsMessage": [
                     "LeakDetectedCritical",
-                    "LeakDetectedWarning"
+                    "LeakDetectedWarning",
+                    "LeakDetectedAtLocationCritical",
+                    "LeakDetectedAtLocationWarning"
                 ]
             }
         },
