@@ -21,6 +21,7 @@ The following files are part of the Redfish development effort:
 | Registry file              | Version | Date       | Description         |
 | :-------                   | :---    | :---       | :------------------ |
 | Base                       | 1.25.0  | TBD        | Added `AliasValueConflict` message. |
+| CXL                        | 1.0.0   | TBD        | Initial release. |
 | Environmental              | 1.6.0   | TBD        | Added `ChassisIntrusionDetected` and `ChassisIntrusionReset` messages. |
 | Environmental              | 1.x.x   | TBD        | Errata release.  Clarified that `LeakDetectorDisconnected` applies when a leak detector is disconnected or uninstalled. |
 | Fabric                     | 1.x.x   | TBD        | Errata release.  Updated usage of many port-related messages to allow for non-switch use cases. |
