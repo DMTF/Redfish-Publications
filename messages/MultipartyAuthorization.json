@@ -1,0 +1,202 @@
+{
+    "@Redfish.Copyright": "Copyright 2019-2025 DMTF. All rights reserved.",
+    "@odata.type": "#MessageRegistry.v1_9_0.MessageRegistry",
+    "Id": "MultipartyAuthorization.1.0.0",
+    "Name": "Multiparty Authorization Message Registry",
+    "Language": "en",
+    "Description": "This registry defines the messages for approval requests workflows under the multi-party authorization service.",
+    "RegistryPrefix": "MultipartyAuthorization",
+    "RegistryVersion": "1.0.0",
+    "OwningEntity": "DMTF",
+    "Messages": {
+        "ProtectedOperationTriggered": {
+            "Description": "A protected operation was requested and an approval request and task were created.",
+            "LongDescription": "This message shall indicate that the service accepted a protected operation request and created the associated `ApprovalRequest` and `Task` resources.  Services shall generate an event containing this message after both resources are available, with the `ProtectedOperation` resource as the `OriginOfCondition`.  This message shall not indicate that the operation started.",
+            "Message": "Protected operation '%1' was requested.  Approval request '%2' was created for task '%3'.",
+            "Severity": "OK",
+            "MessageSeverity": "OK",
+            "NumberOfArgs": 3,
+            "ParamTypes": [
+                "string",
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The identifier of the protected operation.",
+                "The URI of the approval request.",
+                "The URI of the associated task."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `Id` property of the `ProtectedOperation` resource.",
+                "This argument shall contain the URI of the `ApprovalRequest` resource created for the protected operation request.",
+                "This argument shall contain the URI of the `Task` resource associated with the protected operation request."
+            ],
+            "Resolution": "Review the approval request for the required approvals and monitor the associated task for status."
+        },
+        "ProtectedOperationPendingApproval": {
+            "Description": "A protected operation is awaiting the required approvals.",
+            "LongDescription": "This message shall indicate that a protected operation is awaiting the required approvals.  Services shall include this message associated `Messages` array in the `Task` resource and task monitor while `TaskState` contains `PendingApproval`.  Services shall generate an event containing this message when the task enters the `PendingApproval` state, with the `ApprovalRequest` resource as the `OriginOfCondition`.",
+            "Message": "Protected operation '%1' is pending approval.  Approval request '%2' requires approvals before execution can begin.",
+            "Severity": "Warning",
+            "MessageSeverity": "Warning",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The identifier of the protected operation.",
+                "The URI of the approval request."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `Id` property of the `ProtectedOperation` resource.",
+                "This argument shall contain the URI of the `ApprovalRequest` resource that requires additional approvals."
+            ],
+            "Resolution": "Obtain the required approvals to perform the protected operation."
+        },
+        "ProtectedOperationApproved": {
+            "Description": "A protected operation received the required approvals.",
+            "LongDescription": "This message shall indicate that a protected operation received the required approvals.  Services shall generate an event containing this message when the required approvals are received, with the `ApprovalRequest` resource as the `OriginOfCondition`.  This message shall not indicate that the operation started."
+            "Message": "Protected operation '%1' received the required approvals through approval request '%2'.",
+            "Severity": "OK",
+            "MessageSeverity": "OK",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The identifier of the protected operation.",
+                "The URI of the approval request."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `Id` property of the `ProtectedOperation` resource.",
+                "This argument shall contain the URI of the `ApprovalRequest` resource that was approved."
+            ],
+            "Resolution": "Proceed with execution of the protected operation according to the configured execution mode."
+        },
+        "ProtectedOperationRejected": {
+            "Description": "A protected operation was rejected.",
+            "LongDescription": "This message shall indicate that a protected operation was rejected.  Services shall include this message associated `Messages` array in the `Task` resource and task monitor.  Services shall generate an event containing this message when the approval request is rejected, with the `ApprovalRequest` resource as the `OriginOfCondition`.  The protected operation shall not execute under this approval request."
+            "Message": "Protected operation '%1' will not execute because approval request '%2' was rejected.",
+            "Severity": "Warning",
+            "MessageSeverity": "Warning",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The identifier of the protected operation.",
+                "The URI of the approval request."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `Id` property of the `ProtectedOperation` resource.",
+                "This argument shall contain the URI of the `ApprovalRequest` resource that was rejected."
+            ],
+            "Resolution": "Review the rejection records in the approval request.  Resolve the reason for rejection before submitting a new protected operation request if the operation is still required."
+        },
+        "ProtectedOperationApprovalCanceled": {
+            "Description": "A protected operation was canceled.",
+            "LongDescription": "This message shall indicate that a protected operation was canceled.  Services shall include this message associated `Messages` array in the `Task` resource and task monitor.  Services shall generate an event containing this message when the approval request is canceled, with the `ApprovalRequest` resource as the `OriginOfCondition`.  The protected operation shall not execute under this approval request."
+            "Message": "Protected operation '%1' will not execute because approval request '%2' was cancelled.",
+            "Severity": "OK",
+            "MessageSeverity": "OK",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The identifier of the protected operation.",
+                "The URI of the approval request."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `Id` property of the `ProtectedOperation` resource.",
+                "This argument shall contain the URI of the `ApprovalRequest` resource that was canceled."
+            ],
+            "Resolution": "Submit a new protected operation request if the operation is still required."
+        },
+        "ProtectedOperationApprovalExpired": {
+            "Description": "A protected operation expired before obtaining the required approvals.",
+            "LongDescription": "This message shall indicate that a protected operation expired before obtaining the required approvals.  Services shall include this message associated `Messages` array in the `Task` resource and task monitor.  Services shall generate an event containing this message when the approval request expires, with the `ApprovalRequest` resource as the `OriginOfCondition`.  The protected operation shall not execute under this approval request."
+            "Message": "Protected operation '%1' will not execute because approval request '%2' expired before the required approvals were obtained.",
+            "Severity": "Warning",
+            "MessageSeverity": "Warning",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The identifier of the protected operation.",
+                "The URI of the approval request."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `Id` property of the `ProtectedOperation` resource.",
+                "This argument shall contain the URI of the `ApprovalRequest` resource that expired."
+            ],
+            "Resolution": "Submit a new protected operation request if the operation is still required and obtain the required approvals before the approval request expires."
+        },
+        "ProtectedOperationApprovalRecorded": {
+            "Description": "An approval was recorded for a protected operation.",
+            "LongDescription": "This message shall indicate that the `Approve` action was successfully invoked on an `ApprovalRequest` resource.  This message shall not indicate that all required approvals were received.",
+            "Message": "An approval was recorded for protected operation '%1' through approval request '%2'.",
+            "Severity": "OK",
+            "MessageSeverity": "OK",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The identifier of the protected operation.",
+                "The URI of the approval request."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `Id` property of the `ProtectedOperation` resource.",
+                "This argument shall contain the URI of the `ApprovalRequest` resource that received an approval."
+            ],
+            "Resolution": "Check the approval status to determine if more approvals are required."
+        },
+        "ProtectedOperationManualStartAccepted": {
+            "Description": "A manual start was performed for a protected operation."
+            "LongDescription": "This message shall indicate that the `ManualStart` action was successfully invoked on an `ApprovalRequest` resource.",
+            "Message": "A manual start was accepted for approval request '%1'.  Monitor task '%2' for execution progress.",
+            "Severity": "OK",
+            "MessageSeverity": "OK",
+            "NumberOfArgs": 2,
+            "ParamTypes": [
+                "string",
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The URI of the approval request.",
+                "The URI of the associated task."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the URI of the `ApprovalRequest` resource that received the manual start request.",
+                "This argument shall contain the URI of the `Task` resource associated with the protected operation request."
+            ],
+            "Resolution": "Monitor the associated task for execution progress and completion."
+        },
+        "ProtectedOperationExecutionModeInvalid": {
+            "Description": "A manual start was requested for a protected operation, but the approval request is not configured to allow for a manual start.",
+            "LongDescription": "This message shall indicate the `ManualStart` action was attempted, but the `ExecutionMode` property in the `ApprovalRequest` resource does not contain `ManualStart`.",
+            "Message": "A manual start cannot be performed because the approval request's execution mode is '%1'.",
+            "Severity": "Warning",
+            "MessageSeverity": "Warning",
+            "NumberOfArgs": 1,
+            "ParamTypes": [
+                "string"
+            ],
+            "ArgDescriptions": [
+                "The current execution mode."
+            ],
+            "ArgLongDescriptions": [
+                "This argument shall contain the value of the `ExecutionMode` property in the `ApprovalRequest` resource."
+            ],
+            "Resolution": "Verify the execution mode is configured correctly."
+        }
+    }
+}
