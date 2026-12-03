@@ -24,6 +24,7 @@ The following files are part of the Redfish development effort:
 | Environmental              | 1.6.0   | TBD        | Added `LeakDetectedAtLocationWarning`, `LeakDetectedAtLocationCritical`, `ChassisIntrusionDetected`, and `ChassisIntrusionReset` messages.  Deprecated `LeakDetectedWarning` and `LeakDetectedCritical`. |
 | Environmental              | 1.x.x   | TBD        | Errata release.  Clarified that `LeakDetectorDisconnected` applies when a leak detector is disconnected or uninstalled. Removed incorrect mapping of leak detection messages to general SensorEvent messages. |
 | Fabric                     | 1.x.x   | TBD        | Errata release.  Updated usage of many port-related messages to allow for non-switch use cases. |
+| MultipartyAuthorization    | 1.0.0   | TBD        | Initial release. |
 | Platform                   | 1.6.0   | TBD        | Added `PowerOnSequenceFailed`, `CriticalConditionShutdown`, and `BootError` messages. |
 | Power                      | 1.5.0   | TBD        | Added `OnBackupPower`, `PowerSourceRestored`, `PowerModuleFailed`, `PowerModuleWarning`, `PowerModuleRestored`, `PowerModuleRemoved`, `PowerModuleInserted`, `PowerModuleGroupCritical`, `PowerModuleGroupWarning`, `PowerModuleGroupNormal`, `ElectricalFunctionFailed`, `ElectricalFunctionWarning`, and `ElectricalFunctionRestored` messages. |
 | (various files)            | various | TBD        | Errata release.  Corrected `@odata.type` value. |
